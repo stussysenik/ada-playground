@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ALEPH — WebGPU Compute Engine</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>ALEPH</h1>
+      <p class="tagline">Constraint-Based WebGPU Compute Engine</p>
+    </header>
+
+    <main>
+      <div id="canvas-container">
+        <canvas id="aleph-canvas"></canvas>
+        <div id="overlay">
+          <span id="fps">0 fps</span>
+          <span id="count">0 particles</span>
+        </div>
+      </div>
+
+      <aside id="controls">
+        <section>
+          <h2>Constraints</h2>
+          <div class="control-group">
+            <label for="gravity">Gravity</label>
+            <input type="range" id="gravity" min="0" max="2000" value="980" step="10" />
+            <span id="gravity-val">980</span>
+          </div>
+          <div class="control-group">
+            <label for="damping">Damping</label>
+            <input type="range" id="damping" min="0.9" max="1.0" value="0.999" step="0.001" />
+            <span id="damping-val">0.999</span>
+          </div>
+          <div class="control-group">
+            <label for="radius">Collision Radius</label>
+            <input type="range" id="radius" min="1" max="10" value="3" step="0.5" />
+            <span id="radius-val">3</span>
+          </div>
+        </section>
+
+        <section>
+          <h2>Engine</h2>
+          <div class="button-group">
+            <button id="btn-start">Start</button>
+            <button id="btn-pause" disabled>Pause</button>
+            <button id="btn-reset">Reset</button>
+          </div>
+        </section>
+
+        <section>
+          <h2>State Machine</h2>
+          <div class="button-group">
+            <button id="btn-dump">Dump State</button>
+            <button id="btn-restore">Restore State</button>
+          </div>
+          <p class="hint">Image-based state: save and restore the exact microsecond of simulation</p>
+        </section>
+
+        <section id="status-section">
+          <h2>Architecture</h2>
+          <ul id="arch-info">
+            <li>Compute: WebGPU</li>
+            <li>State: GPU Buffers</li>
+            <li>Physics: Verlet + Constraints</li>
+            <li>Proof: Ada/SPARK</li>
+          </ul>
+        </section>
+      </aside>
+    </main>
+
+    <footer>
+      <p>The virtual Quantel machine — <code>&lt;canvas&gt;</code> as appliance, not document.</p>
+    </footer>
+  </div>
+
+  <script type="module" src="./main.js"></script>
+</body>
+</html>

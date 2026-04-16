@@ -1,0 +1,41 @@
+with "config/aleph_config.gpr";
+project Aleph is
+
+   for Languages use ("Ada", "C");
+   for Source_Dirs use ("src/", "config/", "vendor/");
+   for Object_Dir use "obj/" & Aleph_Config.Build_Profile;
+   for Create_Missing_Dirs use "True";
+   for Exec_Dir use "bin";
+   for Main use ("aleph.adb");
+
+   package Compiler is
+      for Default_Switches ("Ada") use Aleph_Config.Ada_Compiler_Switches &
+        ("-I" & Project'Project_Dir & "vendor/wgpu/include",
+         "-I" & Project'Project_Dir & "vendor",
+         "-I/opt/homebrew/include");
+      for Default_Switches ("C") use ("-I" & Project'Project_Dir & "vendor/wgpu/include", "-I" & Project'Project_Dir & "vendor", "-I/opt/homebrew/include", "-DGLFW_EXPOSE_NATIVE_COCOA", "-x", "objective-c");
+      for Driver ("C") use "clang";
+   end Compiler;
+
+   package Binder is
+      for Switches ("Ada") use ("-Es"); --  Symbolic traceback
+   end Binder;
+
+   package Linker is
+      for Default_Switches ("Ada") use
+        ("-L" & Project'Project_Dir & "vendor/wgpu/lib",
+         "-L/opt/homebrew/lib",
+         "-lwgpu_native",
+         "-lglfw",
+         "-framework", "Cocoa",
+         "-framework", "IOKit",
+         "-framework", "CoreFoundation",
+         "-framework", "QuartzCore",
+         "-framework", "Foundation");
+   end Linker;
+
+   package Install is
+      for Artifacts (".") use ("share");
+   end Install;
+
+end Aleph;
